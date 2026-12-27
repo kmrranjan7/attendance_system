@@ -93,7 +93,8 @@
 .branch-progress-summary small { color: #757e97; font-size: 8px; }
 .branch-progress-steps { position: relative; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .branch-progress-steps::before { position: absolute; top: 13px; bottom: 13px; left: 9px; border-left: 1px solid #dfe2ec; content: ''; }
-.branch-progress-steps li { position: relative; display: flex; min-height: 24px; align-items: center; gap: 7px; padding: 2px 4px; border-radius: 5px; color: #65708b; font-size: 8px; }
+.branch-progress-steps li { position: relative; display: flex; min-width: 0; min-height: 24px; align-items: center; gap: 7px; padding: 2px 4px; border-radius: 5px; color: #65708b; font-size: 8px; }
+.branch-progress-steps li > span { min-width: 0; overflow-wrap: anywhere; }
 .branch-progress-steps li > i { z-index: 1; display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border: 1px solid #d9deea; border-radius: 50%; color: #78819b; background: #fff; font-size: 7px; font-style: normal; font-weight: 700; }
 .branch-progress-steps li.done > i { border-color: #28a977; color: #fff; background: #28a977; }
 .branch-progress-steps li.done { color: #3b8767; }
@@ -114,7 +115,7 @@
   .branch-configuration-layout { grid-template-columns: 1fr; }
   .branch-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .branch-progress-card { grid-row: span 2; }
-  .branch-progress-steps { display: grid; grid-template-columns: 1fr 1fr; }
+  .branch-progress-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .branch-progress-steps::before { display: none; }
 }
 @media (max-width: 620px) {
@@ -122,7 +123,7 @@
   .branch-address-field { grid-column: 1; }
   .branch-aside { grid-template-columns: 1fr; }
   .branch-progress-card { grid-row: auto; }
-  .branch-progress-steps { grid-template-columns: 1fr 1fr; }
+  .branch-progress-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .branch-section-heading h3 { font-size: 10px; }
   .branch-count-pill { font-size: 7px; }
 }
@@ -196,7 +197,7 @@
   .branch-configuration-layout { grid-template-columns: 1fr; }
   .branch-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .branch-progress-card { grid-row: span 2; }
-  .branch-progress-steps { display: grid; grid-template-columns: 1fr 1fr; }
+  .branch-progress-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .branch-progress-steps::before { display: none; }
 }
 @media (max-width: 620px) {
@@ -204,7 +205,7 @@
   .branch-address-field { grid-column: 1; }
   .branch-aside { grid-template-columns: 1fr; }
   .branch-progress-card { grid-row: auto; }
-  .branch-progress-steps { grid-template-columns: 1fr 1fr; }
+  .branch-progress-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .branch-section-heading h3 { font-size: 13px; }
   .branch-count-pill { font-size: 9px; }
 }
