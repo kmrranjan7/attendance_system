@@ -1,0 +1,220 @@
+.all-institutions-page {
+  padding: 16px 8px 12px;
+  color: #202744;
+}
+
+.all-institutions-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.all-institutions-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: #727b95;
+  font-size: 11px;
+}
+
+.all-institutions-breadcrumb svg { color: #a4abc0; }
+.all-institutions-breadcrumb strong { color: #363d59; font-weight: 680; }
+
+.all-institutions-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #202644;
+  font-size: 28px;
+  font-weight: 760;
+  letter-spacing: -.7px;
+}
+
+.all-institutions-heading h1 svg { color: #7040dc; }
+.all-institutions-heading p { margin: 3px 0 0; color: #68728c; font-size: 12px; }
+.all-institutions-heading-actions { display: flex; align-items: center; gap: 8px; }
+
+.institutions-quiet-button,
+.institutions-create-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid #dfe3ef;
+  border-radius: 7px;
+  color: #414966;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.institutions-quiet-button:hover { border-color: #bfb3ee; background: #faf9ff; }
+.institutions-create-button { border-color: #682fd8; color: #fff; background: linear-gradient(100deg, #8244e9, #6428d8); box-shadow: 0 4px 10px #6428d82a; }
+.institutions-create-button:hover { background: #5622c3; }
+.bulk-action-wrap { position: relative; }
+
+.bulk-action-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 4;
+  display: flex;
+  width: 184px;
+  flex-direction: column;
+  padding: 5px;
+  border: 1px solid #e6e8f1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 24px #1720441c;
+}
+
+.bulk-action-menu button { padding: 8px; border: 0; border-radius: 5px; color: #454d67; background: transparent; font-size: 11px; text-align: left; cursor: pointer; }
+.bulk-action-menu button:hover { color: #5f34ca; background: #f5f2ff; }
+
+.institution-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+.institution-summary-card { position: relative; display: flex; min-width: 0; min-height: 76px; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e5e8f1; border-radius: 9px; background: linear-gradient(145deg, #fff, #fbfcff); box-shadow: 0 3px 10px #19224b09; }
+.institution-summary-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: #fff; background: linear-gradient(145deg, #6591ff, #3564ed); box-shadow: 0 4px 11px #3869ed29; }
+.summary-green .institution-summary-icon { background: linear-gradient(145deg, #4dc897, #10a977); }
+.summary-purple .institution-summary-icon { background: linear-gradient(145deg, #a366f7, #763bdd); }
+.summary-orange .institution-summary-icon { background: linear-gradient(145deg, #ffae54, #f07927); }
+.institution-summary-card > div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 1px; }
+.institution-summary-card > div small { overflow: hidden; color: #56607b; font-size: 10px; font-weight: 640; text-overflow: ellipsis; white-space: nowrap; }
+.institution-summary-card > div strong { color: #202640; font-size: 21px; font-weight: 760; letter-spacing: -.45px; line-height: 1.15; }
+.institution-summary-card > div > span { overflow: hidden; color: #79829a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.institution-summary-card > b { display: inline-flex; align-items: center; gap: 1px; color: #16875f; font-size: 9px; font-weight: 690; white-space: nowrap; }
+.summary-orange > b { color: #d66b55; }
+
+.institution-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 294px; align-items: start; gap: 10px; }
+.institution-list-column { min-width: 0; }
+.institution-list-card, .institution-details-panel { min-width: 0; border: 1px solid #e3e7f0; border-radius: 10px; background: #fff; box-shadow: 0 3px 11px #19224b08; }
+.institution-list-card { overflow: hidden; }
+.institution-status-tabs { display: flex; overflow-x: auto; align-items: center; gap: 4px; padding: 8px 9px; border-bottom: 1px solid #eceef5; scrollbar-width: thin; }
+.institution-status-tabs button { display: inline-flex; min-height: 32px; flex: 0 0 auto; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; color: #515a74; background: transparent; font-size: 10px; font-weight: 620; cursor: pointer; }
+.institution-status-tabs button span { display: grid; min-width: 18px; height: 18px; place-items: center; padding-inline: 3px; border-radius: 10px; color: #66708b; background: #f0f1f7; font-size: 9px; }
+.institution-status-tabs button.selected { border-color: #7132d7; color: #fff; background: linear-gradient(100deg, #8243e7, #652bd8); box-shadow: 0 3px 8px #6428d82b; }
+.institution-status-tabs button.selected span { color: #fff; background: #ffffff2e; }
+
+.institution-filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 7px; padding: 9px; border-bottom: 1px solid #eceef5; background: #fbfcff; }
+.institution-table-search { display: flex; min-width: 174px; height: 33px; flex: 1.7 1 190px; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #dfe3ed; border-radius: 6px; color: #8790a7; background: #fff; }
+.institution-table-search svg { flex: 0 0 auto; color: #747e98; }
+.institution-table-search input { width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; color: #38415e; background: transparent; font: inherit; font-size: 10px; }
+.institution-table-search input::placeholder { color: #9099ad; }
+.institution-filter { display: flex; min-width: 83px; flex: 1 1 90px; flex-direction: column; gap: 3px; color: #606a84; font-size: 9px; font-weight: 650; }
+.institution-filter select, .institution-pagination select { width: 100%; height: 32px; padding: 0 21px 0 7px; border: 1px solid #dfe3ed; border-radius: 6px; outline: 0; color: #47516d; background: #fff; font: inherit; font-size: 10px; }
+.institution-filter select:focus { border-color: #9478e7; box-shadow: 0 0 0 2px #7040dc18; }
+.institution-reset-button { display: inline-flex; height: 32px; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid #dfe3ed; border-radius: 6px; color: #5d6781; background: #fff; font-size: 10px; cursor: pointer; }
+.institution-reset-button:hover { color: #6337cb; background: #f7f5ff; }
+
+.institution-table-scroll { overflow-x: auto; }
+.institution-directory-table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; }
+.institution-directory-table th { height: 34px; padding: 0 6px; border-bottom: 1px solid #e7eaf2; color: #5a637d; background: #f5f6fb; font-size: 10px; font-weight: 760; letter-spacing: .3px; white-space: nowrap; }
+.institution-directory-table th:first-child, .institution-directory-table td:first-child { width: 30px; padding-left: 9px; }
+.institution-directory-table th input, .institution-directory-table td input { width: 13px; height: 13px; accent-color: #6d35da; cursor: pointer; }
+.institution-directory-table td { height: 52px; padding: 5px 6px; border-bottom: 1px solid #edf0f5; color: #525c76; font-size: 11px; white-space: nowrap; }
+.institution-directory-table tbody tr { transition: background .12s; }
+.institution-directory-table tbody tr:hover { background: #faf9ff; }
+.institution-directory-table tbody tr.row-selected { background: #f5f1ff; }
+.institution-directory-table tbody tr:last-child td { border-bottom: 0; }
+.institution-name-cell { display: flex; max-width: 160px; align-items: center; gap: 6px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.institution-logo-token { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 1px solid #e5e8f1; border-radius: 50%; color: #3877d5; background: #eef4ff; }
+.logo-tone-1 { color: #b96c20; background: #fff5e8; }.logo-tone-2 { color: #7147c6; background: #f3edff; }.logo-tone-3 { color: #268864; background: #eaf8f1; }
+.institution-name-cell > span:last-child, .institution-admin-cell > span { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.institution-name-cell strong, .institution-admin-cell strong { overflow: hidden; max-width: 140px; color: #303853; font-size: 11px; font-weight: 700; text-overflow: ellipsis; }
+.institution-name-cell small, .institution-admin-cell small { overflow: hidden; max-width: 140px; color: #7c859c; font-size: 10px; text-overflow: ellipsis; }
+.institution-code { padding: 3px 5px; border: 1px solid #e4e7ef; border-radius: 5px; color: #53607e; background: #fbfcff; font-size: 9px; }
+.institution-type-tag, .institution-plan-tag, .institution-status-tag { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px; border-radius: 12px; font-size: 9px; font-weight: 680; white-space: nowrap; }
+.institution-type-tag { color: #3269cc; background: #e8f1ff; }.type-tone-1 { color: #7548c5; background: #f0eaff; }.type-tone-2 { color: #c45d25; background: #fff0e5; }.type-tone-3 { color: #27866e; background: #e7f7ef; }
+.institution-admin-cell { display: flex; align-items: center; gap: 5px; }
+.institution-admin-cell > i { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #684cc0; background: #eeeaff; font-size: 8px; font-style: normal; font-weight: 730; }
+.institution-admin-cell strong { max-width: 86px; }
+.institution-admin-cell small { max-width: 86px; }
+.institution-student-count { color: #343d58 !important; font-weight: 680; }
+.institution-plan-tag { color: #6340bd; background: #f0eaff; }.plan-starter { color: #278768; background: #e5f6ed; }.plan-enterprise { color: #316cc9; background: #e8f1ff; }
+.institution-status-tag { color: #20855e; background: #e5f6ed; }.institution-status-tag i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.status-trial { color: #2874c9; background: #e7f1ff; }.status-expiring { color: #bd7318; background: #fff4df; }.status-inactive { color: #bd485a; background: #ffecef; }
+.institution-row-more { display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid transparent; border-radius: 5px; color: #656f89; background: transparent; cursor: pointer; }
+.institution-row-more:hover { border-color: #e3def6; color: #6138c7; background: #f5f2ff; }
+.institution-empty-state { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #848da4; font-size: 10px; }
+.institution-empty-state svg { color: #8d78dc; }.institution-empty-state strong { color: #444e69; font-size: 12px; }
+
+.institution-table-footer { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 9px; border-top: 1px solid #eceef5; color: #6e7892; font-size: 10px; }
+.institution-pagination { display: flex; align-items: center; gap: 4px; }
+.institution-pagination > button { display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid #e1e4ee; border-radius: 5px; color: #707a94; background: #fff; }
+.institution-pagination > button.current-page { border-color: #6d32d9; color: #fff; background: #6d32d9; }
+.institution-pagination > button:disabled:not(.current-page) { opacity: .6; }
+.pagination-prev { transform: rotate(180deg); }
+.institution-pagination label { display: flex; align-items: center; gap: 5px; margin-left: 8px; color: #6e7892; }
+.institution-pagination select { width: 50px; height: 25px; padding-left: 6px; }
+
+.institution-details-panel { overflow: hidden; padding-bottom: 10px; }
+.institution-detail-banner { position: relative; display: grid; height: 88px; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 115%, #78b26e 0 23%, transparent 24%), linear-gradient(180deg, #8dc4f4 0%, #d7edff 55%, #eff8e8 56%, #b9dca4 100%); }
+.institution-detail-banner::before, .institution-detail-banner::after { position: absolute; bottom: -16px; width: 150px; height: 50px; border-radius: 50% 50% 0 0; background: #78ad69; content: ''; }
+.institution-detail-banner::before { left: -28px; }.institution-detail-banner::after { right: -24px; background: #8fc37c; }
+.institution-detail-banner > button { position: absolute; top: 7px; right: 7px; z-index: 2; display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid #ffffff9e; border-radius: 6px; color: #39445f; background: #ffffffd9; cursor: pointer; }
+.detail-campus-building { position: relative; z-index: 1; display: grid; width: 112px; height: 48px; place-items: center; border: 2px solid #fff; border-bottom: 4px solid #c57d35; border-radius: 8px 8px 2px 2px; color: #6a3bc5; background: linear-gradient(180deg, #fff3d9, #f6c889); box-shadow: 0 4px 8px #2745632e; }
+.detail-campus-building::before { position: absolute; top: -13px; width: 45px; height: 14px; border: 2px solid #6840ba; border-bottom: 0; border-radius: 6px 6px 0 0; background: #8056db; content: ''; }
+.institution-detail-identity { display: flex; align-items: center; gap: 8px; padding: 0 11px 9px; }
+.detail-logo-token { display: grid; width: 49px; height: 49px; flex: 0 0 auto; place-items: center; margin-top: -22px; border: 3px solid #fff; border-radius: 50%; color: #7442d4; background: #f2ecff; box-shadow: 0 3px 10px #20264717; }
+.institution-detail-identity > div { min-width: 0; flex: 1; padding-top: 5px; }
+.institution-detail-identity h2 { overflow: hidden; margin: 0; color: #29314c; font-size: 15px; font-weight: 740; text-overflow: ellipsis; white-space: nowrap; }
+.institution-detail-identity p { display: flex; align-items: center; gap: 5px; margin: 4px 0 0; color: #7d869d; font-size: 11px; }
+.institution-detail-identity p b { display: inline-flex; align-items: center; gap: 3px; color: #22855e; }
+.institution-detail-identity p b i { width: 5px; height: 5px; border-radius: 50%; background: #29ac77; }
+.institution-detail-identity > button { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; border: 1px solid #e4e6f0; border-radius: 6px; color: #7040d5; background: #fff; cursor: pointer; }
+.institution-detail-tabs { display: flex; align-items: center; gap: 2px; padding: 0 8px; border-bottom: 1px solid #e9ebf2; }
+.institution-detail-tabs button { display: flex; min-height: 34px; align-items: center; gap: 3px; padding: 0 7px; border: 0; border-bottom: 2px solid transparent; color: #65708b; background: transparent; font-size: 11px; font-weight: 620; cursor: pointer; }
+.institution-detail-tabs button.selected { border-color: #743adb; color: #6432c8; }
+.institution-detail-content { padding: 8px 10px 10px; }
+.institution-detail-block h3, .institution-quick-actions h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 5px; color: #353d58; font-size: 13px; font-weight: 730; }
+.institution-detail-block h3 svg { color: #7040d8; }
+.institution-detail-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 28px; padding: 6px 0; border-top: 1px solid #eef0f5; font-size: 11px; }
+.institution-detail-row span { flex: 0 0 88px; color: #6d7791; }
+.institution-detail-row strong { overflow-wrap: anywhere; color: #3a425d; font-weight: 640; text-align: right; }
+.institution-quick-actions { padding: 9px 10px 0; border-top: 1px solid #eceef4; }
+.institution-quick-actions h3 { margin-bottom: 7px; }
+.institution-quick-actions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.institution-quick-actions button { display: flex; min-width: 0; min-height: 34px; align-items: center; justify-content: center; gap: 4px; padding: 4px 5px; border: 1px solid #e2e4ef; border-radius: 6px; color: #515a77; background: #fff; font-size: 10px; font-weight: 620; cursor: pointer; }
+.institution-quick-actions button:hover { border-color: #c8baf2; color: #6034c8; background: #faf8ff; }
+.institution-quick-actions button svg { flex: 0 0 auto; color: #7144d2; }
+.institution-quick-actions > button.institution-login-button { display: flex; width: 100%; min-height: 33px; margin-top: 6px; border-color: #ddd4f7; color: #6034c8; background: #f7f4ff; }
+.institution-details-empty { display: flex; min-height: 260px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #7d879e; font-size: 10px; text-align: center; }
+.institution-details-empty svg { color: #7651d3; }.institution-details-empty strong { color: #3c4561; font-size: 12px; }
+
+@media (max-width: 1180px) {
+  .institution-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .institution-workspace { grid-template-columns: 1fr; }
+  .institution-details-panel { display: block; }
+}
+
+@media (max-width: 700px) {
+  .all-institutions-page { padding: 12px 4px; }
+  .all-institutions-heading { align-items: flex-start; flex-direction: column; }
+  .all-institutions-heading h1 { font-size: 22px; }
+  .all-institutions-heading-actions { width: 100%; flex-wrap: wrap; }
+  .all-institutions-heading-actions > *, .all-institutions-heading-actions > button { flex: 1; }
+  .institutions-quiet-button, .institutions-create-button { width: 100%; min-height: 36px; }
+  .bulk-action-wrap .institutions-quiet-button { width: 100%; }
+  .institution-summary-grid { gap: 6px; }
+  .institution-summary-card { min-height: 69px; gap: 7px; padding: 7px; }
+  .institution-summary-icon { width: 31px; height: 31px; border-radius: 9px; }
+  .institution-summary-card > div small { font-size: 9px; }
+  .institution-summary-card > div strong { font-size: 17px; }
+  .institution-summary-card > div > span { font-size: 8px; }
+  .institution-summary-card > b { display: none; }
+  .institution-status-tabs { padding-inline: 6px; }
+  .institution-status-tabs button { padding-inline: 7px; }
+  .institution-filter-row { align-items: stretch; }
+  .institution-table-search { flex-basis: 100%; }
+  .institution-filter { flex-basis: calc(50% - 5px); }
+  .institution-reset-button { align-self: flex-end; }
+  .institution-table-footer { align-items: flex-start; flex-direction: column; }
+  .institution-pagination { flex-wrap: wrap; }
+}
