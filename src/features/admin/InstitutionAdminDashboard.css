@@ -121,8 +121,11 @@
   .schedule-row > small { display: none; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .admin-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
   .admin-dashboard-grid-top, .admin-dashboard-grid-middle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quick-actions-card, .announcements-card { grid-column: 1 / -1; }
   .admin-dashboard-grid-bottom { grid-template-columns: 1fr; }
@@ -143,4 +146,8 @@
   .subscription-plan-card { flex-wrap: wrap; }
   .subscription-plan-card > div { min-width: calc(100% - 45px); }
   .subscription-plan-card > button { margin-left: auto; }
+}
+
+@media (max-width: 350px) {
+  .admin-kpi-grid { grid-template-columns: 1fr; }
 }

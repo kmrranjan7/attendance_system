@@ -1,4 +1,4 @@
-.login-page { display: grid; min-height: 100vh; grid-template-columns: minmax(360px, .92fr) 1.08fr; background: #fff; }
+.login-page { --purple: #6b5ce7; --purple-dark: #5949d0; display: grid; min-height: 100vh; grid-template-columns: minmax(360px, .92fr) 1.08fr; background: #fff; }
 .login-hero { position: relative; display: flex; overflow: hidden; min-height: 100vh; flex-direction: column; justify-content: space-between; padding: 34px clamp(28px, 6vw, 88px) 25px; color: #fff; background: radial-gradient(ellipse at 87% 80%, #514bb1 0, transparent 38%), linear-gradient(145deg, #292643, #393663 58%, #514b8c); }
 .login-hero .login-brand { position: relative; z-index: 1; margin: 0; color: #fff; }
 .login-brand .brand-light { color: #c1bedb; }
