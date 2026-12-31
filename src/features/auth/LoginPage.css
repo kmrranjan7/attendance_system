@@ -24,19 +24,6 @@
 .login-card form input:focus { border-color: #9b91ed; box-shadow: 0 0 0 3px #6b5ce71a; }
 .login-submit { width: 100%; margin-top: 2px; }
 .login-error { margin: -4px 0; color: #be6262; font-size: 11px; }
-.demo-accounts { margin-top: 23px; padding-top: 17px; border-top: 1px solid #efeff4; }
-.demo-account-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #9b9eae; font-size: 9px; letter-spacing: .45px; }
-.demo-account-heading > span:first-child { font-weight: 730; letter-spacing: .8px; }
-.demo-account-heading strong { color: #6b5ce7; font-weight: 700; letter-spacing: 0; }
-.demo-account { display: flex; width: 100%; align-items: center; gap: 9px; padding: 8px 2px; border: 0; border-bottom: 1px solid #f3f3f7; background: transparent; text-align: left; cursor: pointer; }
-.demo-account:hover { background: #fbfaff; }
-.demo-account-icon { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 8px; color: #7568db; background: #f0edff; }
-.demo-account-icon.super { color: #438d70; background: #e9f7ef; }
-.demo-account > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
-.demo-account strong { overflow: hidden; color: #55576b; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.demo-account small { overflow: hidden; color: #a0a2b0; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.demo-account > svg { color: #a4a6b3; }
-.demo-disclaimer { margin: 13px 0 0; color: #a1a3b0; font-size: 9px; text-align: center; }
 
 @media (max-width: 720px) {
   .login-page { grid-template-columns: 1fr; }

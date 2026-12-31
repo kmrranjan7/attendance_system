@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -30,6 +30,7 @@ import {
 import { AttendanceTable } from './features/attendance/AttendanceTable'
 import { PeopleTable } from './features/people/PeopleTable'
 import { LoginPage } from './features/auth/LoginPage'
+import * as auth from './features/auth/session'
 import { InstitutionAdminDashboard } from './features/admin/InstitutionAdminDashboard'
 import { SuperAdminDashboard } from './features/institutions/SuperAdminDashboard'
 import { initialInstitutions, initialMembers, getInitials } from './data/demoData'
@@ -56,19 +57,99 @@ const institutionNavigation: { label: string; icon: LucideIcon; page?: Page }[] 
 ]
 
 function App() {
+  const [user, setUser] = useState<auth.Profile | null>(null)
+  const [checking, setChecking] = useState(() => !!auth.savedSession())
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [action, setAction] = useState<'login' | 'logout' | null>(null)
+  const busy = action !== null
+
+  useEffect(() => {
+    if (!checking || busy) return
+    let active = true
+    auth.loadProfile().then(profile => {
+      if (active) setUser(profile)
+    }).catch(reason => {
+      if (active) {
+        auth.clearSession()
+        setError(message(reason))
+      }
+    }).finally(() => {
+      if (active) setChecking(false)
+    })
+    return () => { active = false }
+  }, [checking, busy])
+
+  useEffect(() => {
+    if (!user || busy) return
+    const pair = auth.savedSession()
+    if (!pair) return
+    let active = true
+    const timer = window.setTimeout(() => {
+      auth.renewSession().then(profile => {
+        if (active) setUser(profile)
+      }).catch(reason => {
+        if (active) {
+          auth.clearSession()
+          setUser(null)
+          setError(message(reason))
+        }
+      })
+    }, auth.refreshDelay(pair))
+    return () => { active = false; window.clearTimeout(timer) }
+  }, [user, busy])
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    setAction('login')
+    setError('')
+    try {
+      setUser(await auth.login(email, password))
+      setEmail('')
+    } catch (reason) {
+      auth.clearSession()
+      setError(message(reason))
+    } finally {
+      setPassword('')
+      setAction(null)
+    }
+  }
+
+  async function signOut() {
+    if (busy) return
+    setAction('logout')
+    setUser(null)
+    try {
+      await auth.logout()
+    } catch (reason) {
+      if (!(reason instanceof auth.AuthError)) setError('Signed out locally. Could not confirm logout with the server.')
+    } finally {
+      setAction(null)
+    }
+  }
+
+  if (action === 'logout') return <p role="status">Signing out…</p>
+  if (checking) return <p role="status">Checking your session…</p>
+  if (!user) return <LoginPage busy={busy} email={email} password={password} error={error}
+    onEmailChange={setEmail} onPasswordChange={setPassword} onSubmit={signIn} />
+  return <Workspace userName={user.full_name} signOut={signOut} />
+}
+
+function message(reason: unknown) {
+  return reason instanceof auth.AuthError ? reason.message : 'Unable to reach the sign-in service. Please try again.'
+}
+
+function Workspace({ userName, signOut }: { userName: string; signOut: () => void }) {
   const [institutions, setInstitutions] = useState(initialInstitutions)
   const [members, setMembers] = useState(initialMembers)
-  const [signedIn, setSignedIn] = useState(false)
-  const [activeInstitutionId, setActiveInstitutionId] = useState<string | null>(null)
+  const [activeInstitutionId] = useState<string | null>(null)
   const [page, setPage] = useState<Page>('overview')
   const [showMemberForm, setShowMemberForm] = useState(false)
   const [institutionDraft, setInstitutionDraft] = useState<InstitutionOnboardingDraft>()
   const [search, setSearch] = useState('')
   const [notice, setNotice] = useState('')
-  const [loginEmail, setLoginEmail] = useState('superadmin@edumanage.demo')
-  const [loginPassword, setLoginPassword] = useState('')
-  const [loginError, setLoginError] = useState('')
-
   const activeInstitution = institutions.find((institution) => institution.id === activeInstitutionId)
   const institutionMembers = useMemo(
     () => members.filter((member) => member.institutionId === activeInstitutionId),
@@ -83,53 +164,7 @@ function App() {
     window.setTimeout(() => setNotice(''), 3500)
   }
 
-  const openAdmin = (institutionId: string) => {
-    const institution = institutions.find((item) => item.id === institutionId)
-    if (!institution) return
-    setLoginEmail(institution.adminEmail)
-    setLoginPassword('Demo@123')
-    setLoginError('')
-    setSignedIn(false)
-    setActiveInstitutionId(null)
-  }
-
-  const signOut = () => {
-    setSignedIn(false)
-    setActiveInstitutionId(null)
-    setPage('overview')
-    setSearch('')
-    setLoginEmail('superadmin@edumanage.demo')
-    setLoginPassword('')
-    setLoginError('')
-  }
-
-  const signIn = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (loginPassword !== 'Demo@123') {
-      setLoginError('Use the demo password shown below to sign in.')
-      return
-    }
-
-    const normalizedEmail = loginEmail.trim().toLowerCase()
-    if (normalizedEmail === 'superadmin@edumanage.demo') {
-      setActiveInstitutionId(null)
-      setSignedIn(true)
-      setLoginError('')
-      return
-    }
-
-    const institution = institutions.find((item) => item.adminEmail.toLowerCase() === normalizedEmail)
-    if (!institution) {
-      setLoginError('No demo account exists for that email. Choose an account below.')
-      return
-    }
-
-    setActiveInstitutionId(institution.id)
-    setPage('overview')
-    setSearch('')
-    setSignedIn(true)
-    setLoginError('')
-  }
+  const openAdmin = () => showNotice('Institution sign-in is not available yet.')
 
   const createInstitution = (draft: InstitutionOnboardingDraft) => {
     const id = `institution-${Date.now()}`
@@ -186,7 +221,7 @@ function App() {
     setInstitutionDraft(undefined)
     setSearch('')
     setPage('institutions')
-    showNotice(`${draft.name} has been created. Admin login is ready.`)
+    showNotice(`${draft.name} has been created.`)
   }
 
   const addMember = (event: FormEvent<HTMLFormElement>) => {
@@ -210,24 +245,11 @@ function App() {
     showNotice(`${name} has been invited as ${role.toLowerCase()}.`)
   }
 
-  if (!signedIn) {
-    return (
-      <LoginPage
-        institutions={institutions}
-        email={loginEmail}
-        password={loginPassword}
-        error={loginError}
-        onEmailChange={setLoginEmail}
-        onPasswordChange={setLoginPassword}
-        onSubmit={signIn}
-      />
-    )
-  }
-
   if (!activeInstitutionId) {
     return (
       <>
         <SuperAdminDashboard
+          userName={userName}
           institutions={institutions}
           page={page}
           institutionDraft={institutionDraft}

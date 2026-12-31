@@ -1,10 +1,9 @@
-import { ArrowRight, Building2, GraduationCap, ShieldCheck } from 'lucide-react'
+import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react'
 import type { FormEvent } from 'react'
-import type { Institution } from '../../types/attendance'
 import './LoginPage.css'
 
 type LoginPageProps = {
-  institutions: Institution[]
+  busy: boolean
   email: string
   password: string
   error: string
@@ -14,7 +13,7 @@ type LoginPageProps = {
 }
 
 export function LoginPage({
-  institutions,
+  busy,
   email,
   password,
   error,
@@ -42,26 +41,13 @@ export function LoginPage({
         <div className="login-card">
           <p className="eyebrow">WELCOME TO EDUMANAGE</p>
           <h2>Sign in to your account</h2>
-          <p className="login-intro">Choose a demo account or enter its email to continue.</p>
+          <p className="login-intro">Enter your email and password to continue.</p>
           <form onSubmit={onSubmit}>
             <label>Email address<input type="email" autoComplete="username" value={email} onChange={(event) => onEmailChange(event.target.value)} required /></label>
             <label>Password<input type="password" autoComplete="current-password" value={password} onChange={(event) => onPasswordChange(event.target.value)} required /></label>
             {error && <p className="login-error" role="alert">{error}</p>}
-            <button type="submit" className="button button-primary login-submit">Sign in <ArrowRight size={16} /></button>
+            <button disabled={busy} type="submit" className="button button-primary login-submit">{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={16} /></button>
           </form>
-
-          <div className="demo-accounts">
-            <div className="demo-account-heading"><span>DEMO ACCOUNTS</span><span>Password: <strong>Demo@123</strong></span></div>
-            <button type="button" className="demo-account" onClick={() => { onEmailChange('superadmin@edumanage.demo'); onPasswordChange('Demo@123') }}>
-              <span className="demo-account-icon super"><ShieldCheck size={16} /></span><span><strong>Super Admin</strong><small>superadmin@edumanage.demo</small></span><ArrowRight size={15} />
-            </button>
-            {institutions.map((institution) => (
-              <button type="button" className="demo-account" key={institution.id} onClick={() => { onEmailChange(institution.adminEmail); onPasswordChange('Demo@123') }}>
-                <span className="demo-account-icon"><Building2 size={16} /></span><span><strong>{institution.name} Admin</strong><small>{institution.adminEmail}</small></span><ArrowRight size={15} />
-              </button>
-            ))}
-          </div>
-          <p className="demo-disclaimer">Demo only — sign-in is simulated and data resets when you refresh.</p>
         </div>
       </section>
     </main>
