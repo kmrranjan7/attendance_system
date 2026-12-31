@@ -1,3 +1,4 @@
+import { getInitials } from '../../data/demoData'
 import {
   Activity,
   ArrowRight,
@@ -26,6 +27,7 @@ import { AllInstitutionsPage } from './AllInstitutionsPage'
 import './SuperAdminDashboard.css'
 
 type SuperAdminDashboardProps = {
+  userName: string
   institutions: Institution[]
   page: Page
   institutionDraft?: InstitutionOnboardingDraft
@@ -45,6 +47,7 @@ const revenueValues = [62, 70, 76, 72, 81, 78, 84, 89, 92, 96, 101, 109]
 const planNames = ['Professional', 'Enterprise', 'Starter'] as const
 
 export function SuperAdminDashboard({
+  userName,
   institutions,
   page,
   institutionDraft,
@@ -90,7 +93,7 @@ export function SuperAdminDashboard({
         </nav>
         <div className="platform-sidebar-bottom">
           <div className="platform-growth-card"><span className="growth-rocket">🚀</span><strong>Grow Your Platform</strong><p>Onboard more institutions and increase your revenue.</p><button onClick={onCreateInstitution}>+ Create Institution</button></div>
-          <button className="platform-profile" onClick={onSignOut}><span className="platform-user-avatar">MK</span><span><strong>Manish Kumar</strong><small>Super Admin</small></span><ChevronRightIcon /></button>
+          <button className="platform-profile" title="Sign out" aria-label="Sign out" onClick={onSignOut}><span className="platform-user-avatar">{getInitials(userName)}</span><span><strong>{userName}</strong><small>Super Admin</small></span><ChevronRightIcon /></button>
         </div>
       </aside>
 
@@ -100,7 +103,7 @@ export function SuperAdminDashboard({
           <div className="platform-top-actions">
             <button aria-label="Notifications" onClick={() => onNotify('You have 8 pending institution approvals.')}><Bell size={17} /><i /></button>
             <button aria-label="Help" onClick={() => onNotify('Help center is part of the demo experience.')}><CircleHelp size={17} /></button>
-            <button className="platform-user-menu" onClick={onSignOut}><span className="platform-user-avatar">MK</span><strong>Manish Kumar</strong><ChevronRightIcon /></button>
+            <button className="platform-user-menu" title="Sign out" aria-label="Sign out" onClick={onSignOut}><span className="platform-user-avatar">{getInitials(userName)}</span><strong>{userName}</strong><ChevronRightIcon /></button>
           </div>
         </header>
 
@@ -108,7 +111,7 @@ export function SuperAdminDashboard({
           {page === 'overview' ? (
             <>
               <section className="platform-hero">
-                <div className="hero-copy"><span className="hero-label">PLATFORM CONTROL CENTER</span><h1>Welcome Back, Manish! <span>👋</span></h1><p>Manage your institutions, subscriptions, and growth.</p></div>
+                <div className="hero-copy"><span className="hero-label">PLATFORM CONTROL CENTER</span><h1>Welcome Back, {userName.split(' ')[0]}! <span>👋</span></h1><p>Manage your institutions, subscriptions, and growth.</p></div>
                 <div className="hero-illustration" aria-hidden="true"><div className="hero-book book-back" /><div className="hero-book book-front" /><div className="hero-laptop"><div><GraduationCap size={20} /><strong>EduManage ERP</strong></div></div><div className="hero-cap"><GraduationCap size={26} /></div></div>
                 <div className="hero-points"><span><Check size={12} /> Multi-School Platform</span><span><Check size={12} /> Secure &amp; Scalable</span><span><Check size={12} /> Real-time Analytics</span><span><Check size={12} /> School · College · Coaching</span></div>
                 <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
